@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zbufferoverflow - Graphics Programmer</title>
+    <style>
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #fefefe;
+            color: #222;
+        }
+        h1, h2, h3 {
+            font-family: "Courier New", monospace;
+            font-weight: normal;
+        }
+        h1 {
+            font-size: 28px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 8px;
+        }
+        h2 {
+            font-size: 20px;
+            margin-top: 40px;
+            color: #444;
+        }
+        h3 {
+            font-size: 16px;
+            margin-top: 24px;
+        }
+        a {
+            color: #0066cc;
+        }
+        a:visited {
+            color: #551a8b;
+        }
+        code {
+            font-family: "Courier New", monospace;
+            background: #f4f4f4;
+            padding: 2px 5px;
+        }
+        .subtitle {
+            font-family: "Courier New", monospace;
+            color: #666;
+            font-size: 14px;
+            margin-top: -8px;
+        }
+        .name {
+            font-size: 13px;
+            color: #777;
+            font-style: italic;
+        }
+        ul {
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        .project {
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed #ccc;
+        }
+        .project:last-child {
+            border-bottom: none;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 32px 0;
+        }
+        .contact {
+            background: #f9f9f9;
+            padding: 12px;
+            margin-top: 24px;
+        }
+        .footer {
+            margin-top: 40px;
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h1>zbufferoverflow</h1>
+<p class="subtitle">Graphics Programmer | C | Low-level Systems</p>
+<p class="name">Paraná, Brazil</p>
+
+<hr>
+
+<h2>My Story</h2>
+
+<p>
+I started programming by accident. I was just a curious kid trying to figure out how games worked.
+</p>
+
+<p>
+The first computer I ever touched was in 2011, when I was 10. It was a Sempron 3100+ with 500MB 
+of DDR1 RAM, running Windows XP. It belonged to a friend whose family was close to mine. 
+My family was poor — we couldn't afford a computer.
+</p>
+
+<p>
+That machine had a bunch of pirated games: Call of Duty 2, 18 Wheels of Steel, GTA, 
+Resident Evil 4, Age of Empires 2. I was curious, so I started opening game folders 
+and messing with files. Sometimes I found formats that weren't binary, and I figured out 
+ways to modify the games just for fun.
+</p>
+
+<p>
+For example, I discovered that the assets in 18 Wheels of Steel and CoD2 were just archives — 
+you could open them with WinRAR even though the extensions didn't make it obvious. 
+There was no internet at my house. I discovered everything just because I had time and curiosity.
+</p>
+
+<p>
+I made a lot of silly mods. In Call of Duty, I replaced all the grenades with potatoes. 
+They didn't explode, but they still did damage — so I was killing enemies with potatoes. 
+It was hilarious. In Resident Evil 4, I swapped the female character models with nude models 
+I found somewhere, and my friends thought I was a genius.
+</p>
+
+<h2>Learning Without Internet</h2>
+
+<p>
+In 2012, my family bought a Dual Core with Windows 7. But we couldn't afford internet, 
+so for months nobody used it except me. I spent that time trying to understand how 
+everything worked.
+</p>
+
+<p>
+I opened every folder in Windows looking for patterns. I opened system files one by one 
+in Notepad to see if they were readable — I didn't even know what binary files were, 
+I was just a kid. But I found patterns. I learned to write <code>.bat</code> files, 
+then I discovered <code>.vbs</code> and <code>.js</code> files. Back then, Windows 7 
+could execute VBScript and JScript natively, and you could even embed VB code in 
+Internet Explorer using <code>&lt;script&gt;</code> tags.
+</p>
+
+<p>
+I learned JavaScript by modifying the Windows Sidebar widgets. I figured out the basics 
+just by recognizing patterns — with almost no documentation. When I got really stuck, 
+I'd go to a friend's house, download PDFs and blog posts, and save them to a USB drive.
+</p>
+
+<p>
+My older brother started studying Mechanical Engineering at the public university 
+and had to learn Pascal. His professor gave the class a challenge: implement a square 
+root function without using <code>sqrt</code>. My brother explained the method to me, 
+but I was the one who wrote the code. That was the first real mathematical algorithm 
+I ever implemented. I was 11.
+</p>
+
+<h2>Discovering Graphics</h2>
+
+<p>
+Around 2012 I started learning Java. I dove into NetBeans 6 or 7, and within a few months 
+I understood inheritance and OOP. That's when I had my first contact with OpenGL.
+</p>
+
+<p>
+After that, my fate was sealed. I became something my family never understood — and still doesn't.
+</p>
+
+<p>
+I spent weeks writing a program that rendered a boat on a sea. I even tried to teach 
+my friend (the one who let me use his internet), but he gave up after the first few lessons.
+</p>
+
+<p>
+At that time, Portuguese tutorials were outdated, and even the LWJGL 2 wiki still had 
+a lot of material about the fixed-function OpenGL 1.x pipeline. That actually helped me — 
+fixed-function OpenGL abstracts away all the matrix math, rotations, and transformations. 
+You just call <code>glPerspective</code> and it works.
+</p>
+
+<p>
+I spent months writing <code>glBegin</code> calls and multiplying everything by 
+<code>time.delta</code>. I remember being completely shocked when I found out OpenGL 
+only allowed 8 lights. I didn't understand the rendering pipeline, so I genuinely 
+believed my scenes could only ever have 8 lights.
+</p>
+
+<p>
+That was also my first contact with analytic geometry. I got completely stuck trying 
+to make an FPS camera. I could rotate the camera with <code>glRotatef</code>, but 
+I couldn't figure out how to move it forward in the direction it was facing. 
+I didn't know how to compute the direction vector — actually, I didn't even know what a vector was.
+</p>
+
+<p>
+The thing is, basic math education in Brazilian public schools can be pretty weak in some regions. 
+A lot of people graduate without even knowing what a function is. So I downloaded some 
+linear algebra and analytic geometry books and studied on my own. It took a while.
+</p>
+
+<h2>The Open World Game</h2>
+
+<p>
+In parallel, I made some systems with Java Swing, played with 2D engines like Stencyl 
+and Game Studio, and kept modding games. In 2014, I downloaded Unity (before version 5) 
+and started making 3D games as a hobby.
+</p>
+
+<p>
+Before that, I'd always made simple 2D games or interactive scenes, and I never finished 
+anything because it was all experimental. But this time, I decided to make a real 3D game — 
+a GTA-style open world. You know, like a crazy teenager who thinks he can reprogram 
+the world by himself.
+</p>
+
+<p>
+I spent two years on it. Using UnityScript and MonoDevelop. The first year I spent 
+building the map and programming systems, but at some point the project became 
+unsustainable — all the objects were out of proportion. Classic mistake: I had built 
+the entire map using only the perspective camera, which tricks you into thinking 
+things are bigger or smaller than they are.
+</p>
+
+<p>
+So I started over with better planning. Spent another year and got very close to finishing.
+</p>
+
+<p>
+<a href="https://www.youtube.com/watch?v=-GXr69zVxmc">You can see a demo here.</a>
+</p>
+
+<p>
+It's pretty complete: minimap showing entity positions, full UI, a shop system, 
+NPC interactions, day/night cycle, traffic, dynamic spawning, mission system. 
+The only thing missing was the story.
+</p>
+
+<p>
+But then I had family problems and fell into depression — partly from social isolation. 
+During a move, soap powder fell into my computer and corroded everything. I lost my machine 
+and went months without programming. I didn't lose the files, but I couldn't bring myself 
+to open the project for years. It had become an emotional wound.
+</p>
+
+<h2>Hardware and Embedded Systems</h2>
+
+<p>
+During that time, I made money formatting computers, fixing phones, and repairing printers. 
+I also learned to play musical instruments.
+</p>
+
+<p>
+Then a classmate of my brother's hired me to help with a personal project: building 
+an onboard computer for go-karts using Arduino. That was my first real contact with 
+hardware and embedded systems. He lent me a ThinkPad, and I dove deep.
+</p>
+
+<p>
+I discovered different CPU architectures — ESP32 (Xtensa), STM32, AVR — and learned 
+how registers work, how logic gates work. The most interesting part: I wrote a driver 
+for a TFT display controller, the Solomon SSD1963. I was sending graphics commands 
+to a GPU over a 16-bit bus using STM32 pins. I read the 
+<a href="https://www.alldatasheet.com/datasheet-pdf/view/1179028/ETC2/SSD1963.html">datasheet</a> 
+and figured out the command protocol myself.
+</p>
+
+<p>
+That chip actually helped me understand the PS1 architecture later — it accepts 
+drawing commands for lines and shapes over a parallel bus. Same principle.
+</p>
+
+<h2>Web Development (The Survival Years)</h2>
+
+<p>
+The kart project didn't work out, so I moved on to other things — including repairing 
+iPhone screens for about a year. Then I got my first full-time job as a developer.
+</p>
+
+<p>
+Someone was trying to build a marketplace for junkyard owners across Brazil. 
+The CEOs had outsourced the work to a company called Wave Solutions, but that company 
+was slow and overcomplicated everything. Eventually, the founders got so frustrated 
+they bought the source code just to stop bleeding money.
+</p>
+
+<p>
+Someone had to fix that code. So I did. It was written in VB.NET, and it was a mess — 
+a shared platform where every page had things like <code>if (client == X) do this, 
+if (client == Y) do that</code>. One page had over 5,000 lines of backend code, 
+all mixed with the frontend.
+</p>
+
+<p>
+I ended up rewriting the entire system from scratch and deploying it on a Linux VPS. 
+Cut the costs, improved everything.
+</p>
+
+<p>
+Since my marketplace system turned out okay, the CEO started a new business — 
+a vegan e-commerce aggregator called Portal Vegano. We eventually abandoned the first 
+project and focused on the second one because it was doing better.
+</p>
+
+<p>
+I worked there for three years (2018–2021). That's how I got financially stable 
+and recovered from the depression. I left because I wanted new experiences. 
+The truth is, my dream is to work with computer graphics — not web development. 
+I wanted something different.
+</p>
+
+<h2>Coming Back to Graphics</h2>
+
+<p>
+After leaving in February 2021, I spent a few months unemployed. During that time, 
+I dove completely back into graphics. I built a procedural world generator with 
+Perlin noise like Minecraft (but without voxels), all in C, no game engines. 
+I also made some other experiments.
+</p>
+
+<p>
+That's when I finally understood the entire rendering pipeline — because I implemented 
+a software 3D rasterizer from scratch. The hardest part for me was clipping. 
+The logic is simple, but it's easy to get confused.
+</p>
+
+<p>
+I looked hard for a job in this field, but there's nothing in my city. 
+I needed money, so I took another full-stack web job because I already had experience with PHP.
+</p>
+
+<p>
+I worked another three years (2021–2024) as a PHP developer. But I got tired. 
+Tired of web development. I want a challenge that feels like me.
+</p>
+
+<p>
+So I left and looked for game dev jobs or anything related. Nothing in my area. 
+Now I teach music to pay the bills, plus some web freelance work. But the problem is: 
+I love C, embedded systems, computer graphics, and mathematical challenges. 
+I completed Google Foobar — it was incredible.
+</p>
+
+<p>
+I'm 25 now. Every minute I spend writing web code feels like time I could be 
+improving my skills in C and graphics. It feels like a waste.
+</p>
+
+<p>
+I'm not talking about money. I'm talking about purpose.
+</p>
+
+<p>
+I want to impact people. Impact the world with something only I can do. 
+I know I can make a difference in what I'm good at and what I'm meant to do. 
+And that's what I intend to do.
+</p>
+
+<hr>
+
+<h2>Skills</h2>
+
+<ul>
+    <li><strong>Languages:</strong> C (expert), others</li>
+    <li><strong>Graphics:</strong> OpenGL, software rasterization, rendering pipelines, linear algebra</li>
+    <li><strong>Embedded:</strong> STM32, ESP32, AVR, bare-metal drivers, datasheet reading</li>
+    <li><strong>Other:</strong> Linux, Git, reverse engineering, game modding</li>
+</ul>
+
+<hr>
+
+<h2>What I Want</h2>
+
+<p>
+I want to contribute to open source graphics projects like Mesa, Wine, or similar 
+low-level systems. I'm particularly interested in shader compilers, GPU drivers, 
+software rendering, and retro console emulation (especially PS1).
+</p>
+
+<p>
+I'm based in Brazil but available for remote work. My English reading and writing 
+is strong; spoken English needs practice but I'm working on it.
+</p>
+
+<hr>
+
+<h2>Projects</h2>
+
+<div class="project">
+<h3>TinyGL Refactored</h3>
+<p>
+Fabrice Bellard's TinyGL is a small software OpenGL implementation — compact but 
+notoriously hard to read because of heavy macro usage. I refactored the codebase 
+to be modular and maintainable while preserving functionality.
+</p>
+<p>
+<strong>Status:</strong> Code cleanup complete. Documentation in progress.<br>
+<strong>Repository:</strong> <a href="#">Coming soon</a>
+</p>
+</div>
+
+<div class="project">
+<h3>Software Rasterizer</h3>
+<p>
+A 3D software rasterizer written in pure C. Full rendering pipeline: vertex transformation, 
+clipping, triangle rasterization, z-buffering, and texture mapping. No GPU, no libraries — 
+just math and framebuffers.
+</p>
+<p>
+<strong>Repository:</strong> <a href="#">Coming soon</a>
+</p>
+</div>
+
+<div class="project">
+<h3>Procedural World Generator</h3>
+<p>
+A Minecraft-style procedural terrain generator using Perlin noise, written in C without 
+game engines. Infinite terrain generation with chunk loading.
+</p>
+<p>
+<strong>Repository:</strong> <a href="https://github.com/EliezerSolinger/Denise2">github.com/EliezerSolinger/Denise2</a> 
+<em>(being reorganized)</em>
+</p>
+</div>
+
+<div class="project">
+<h3>SSD1963 Display Driver</h3>
+<p>
+Bare-metal driver for the Solomon SSD1963 TFT controller, written for STM32. 
+Direct register manipulation over a 16-bit bus, implementing drawing primitives 
+from the datasheet.
+</p>
+</div>
+
+<div class="project">
+<h3>Open World Game (2014–2016)</h3>
+<p>
+A GTA-style open world game developed solo in Unity over two years. Minimap, 
+day/night cycle, traffic, NPCs, missions, dynamic spawning, full UI.
+</p>
+<p>
+<strong>Video:</strong> <a href="https://www.youtube.com/watch?v=-GXr69zVxmc">YouTube Demo</a>
+</p>
+</div>
+
+<hr>
+
+<div class="contact">
+<h2>Contact</h2>
+<ul>
+    <li><strong>GitHub:</strong> <a href="https://github.com/zbufferoverflow">github.com/zbufferoverflow</a></li>
+    <li><strong>Email:</strong> zbufferoverflow [at] gmail.com</li>
+    <li><strong>LinkedIn:</strong> <a href="#">linkedin.com/in/zbufferoverflow</a></li>
+</ul>
+</div>
+
+<div class="footer">
+    <p>This page is plain HTML. Like the old days.</p>
+</div>
+
+</body>
+</html>
